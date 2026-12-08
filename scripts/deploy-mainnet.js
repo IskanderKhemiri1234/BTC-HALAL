@@ -37,6 +37,9 @@ async function main() {
 
   const address = await token.getAddress();
   const receipt = await deploymentTx.wait();
+  if (!receipt || receipt.status !== 1) {
+    throw new Error("Deployment transaction was not confirmed successfully.");
+  }
   const totalSupply = await token.totalSupply();
   const deployerBalance = await token.balanceOf(deployer.address);
 
@@ -65,7 +68,7 @@ async function main() {
 
   const dir = path.join(process.cwd(), "deployments");
   fs.mkdirSync(dir, { recursive: true });
-  const output = path.join(dir, "bsc-mainnet-56.json");
+  const output = path.join(dir, `bsc-mainnet-56-${deploymentTx.hash}.json`);
   fs.writeFileSync(output, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
 
   console.log("Deployment record:", output);
