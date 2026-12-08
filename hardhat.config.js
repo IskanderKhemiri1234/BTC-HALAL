@@ -1,5 +1,4 @@
 require("@nomicfoundation/hardhat-ethers");
-require("@nomicfoundation/hardhat-chai-matchers");
 require("dotenv").config();
 
 const testnetUrl = process.env.BSC_TESTNET_RPC_URL;
