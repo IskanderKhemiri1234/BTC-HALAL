@@ -1,12 +1,13 @@
 {
   "name": "btc-halal",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "private": true,
-  "description": "Experimental fixed-supply BEP-20-compatible token project",
+  "description": "BTC_HALAL fixed-supply BEP-20-compatible token project",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "deploy:testnet": "hardhat run scripts/deploy-testnet.js --network bscTestnet"
+    "deploy:testnet": "hardhat run scripts/deploy-testnet.js --network bscTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy-mainnet.js --network bscMainnet"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "^3.1.3",
