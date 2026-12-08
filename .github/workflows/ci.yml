@@ -13,3 +13,15 @@ jobs:
       - run: npm install
       - run: npm run compile
       - run: npm test
+      - name: Build source release archive
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          zip -r BTC_HALAL-v0.1.0-source.zip             README.md VERSION package.json package-lock.json hardhat.config.js             contracts test scripts docs .github .env.example .gitignore             -x '*/node_modules/*' '*/.git/*' '.env'
+      - name: Upload source release archive
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BTC_HALAL-v0.1.0-source
+          path: BTC_HALAL-v0.1.0-source.zip
+          if-no-files-found: error
+          retention-days: 90
