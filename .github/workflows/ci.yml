@@ -2,6 +2,9 @@ name: Solidity CI
 on:
   push:
   pull_request:
+concurrency:
+  group: btc-halal-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
   actions: read
@@ -64,3 +67,11 @@ jobs:
         run: |
           git ls-files --error-unmatch package-lock.json
           node -e "const a=require('./npm-audit.json'); const v=a.metadata?.vulnerabilities||{}; if ((v.high||0)>0 || (v.critical||0)>0) { console.error('BLOCKED: high/critical npm advisories remain:', JSON.stringify(v)); process.exit(1); }"
+      - name: Create v0.1.0 GitHub release
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v0.1.0 >/dev/null 2>&1; then
+            gh release create v0.1.0 BTC_HALAL-v0.1.0-source.zip --title "BTC_HALAL v0.1.0 — Experimental" --notes-file docs/RELEASE_NOTES_v0.1.0.md --target "$GITHUB_SHA"
+          fi
