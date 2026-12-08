@@ -2,6 +2,9 @@ name: Solidity CI
 on:
   push:
   pull_request:
+permissions:
+  contents: read
+  actions: read
 jobs:
   local-tests:
     runs-on: ubuntu-latest
@@ -10,18 +13,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run compile
-      - run: npm test
+      - name: Install dependencies
+        run: npm install
+      - name: Compile contracts
+        run: npm run compile
+      - name: Run unit tests
+        run: npm test
+      - name: Generate dependency audit report
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json'); const v=a.metadata?.vulnerabilities||{}; console.log('npm audit counts:', JSON.stringify(v)); console.log('High + critical findings must be remediated before any production release.');"
       - name: Build source release archive
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          zip -r BTC_HALAL-v0.1.0-source.zip             README.md VERSION package.json package-lock.json hardhat.config.js             contracts test scripts docs .github .env.example .gitignore             -x '*/node_modules/*' '*/.git/*' '.env'
+          zip -r BTC_HALAL-v0.1.0-source.zip README.md VERSION package.json package-lock.json hardhat.config.js contracts test scripts docs .github .env.example .gitignore -x '*/node_modules/*' '*/.git/*' '.env'
       - name: Upload source release archive
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: BTC_HALAL-v0.1.0-source
           path: BTC_HALAL-v0.1.0-source.zip
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload dependency security review
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BTC_HALAL-v0.1.0-security-review
+          path: |
+            npm-audit.json
+            docs/SECURITY_REVIEW_v0.1.0.md
           if-no-files-found: error
           retention-days: 90
