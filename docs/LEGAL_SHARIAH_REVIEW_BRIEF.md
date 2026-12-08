@@ -57,3 +57,35 @@ No Shariah-compliance claim, halal badge, certification wording, or religious en
 - OECD, Africa Capital Markets Report 2026: https://www.oecd.org/en/publications/africa-capital-markets-report-2026_aced796a-en/full-report/developments-in-crypto-asset-and-stablecoin-markets-in-africa_a5934f7c.html
 
 These sources are starting points only. Counsel must verify current official texts, enactment status, implementing regulations and regulator guidance as of the date of any proposed activity.
+
+
+## Cross-border founder jurisdiction — confidential counsel intake
+
+The project owner has supplied private facts about nationality, current physical location, and immigration/residence-permit status. Do not publish those personal details in this repository or public project materials. Provide them directly and confidentially to qualified counsel in each relevant jurisdiction. Counsel must assess the actual facts rather than infer legal status from nationality or the presence/absence of a residence permit.
+
+Nationality, habitual residence, immigration status, tax residence, place of effective management, place of incorporation, place of token issuance, and target-market location are separate legal connecting factors. Lack of a residence permit does not by itself establish non-residence for tax or other legal purposes. Global branding and a decentralized BNB Smart Chain deployment do not remove the founder's personal obligations or the laws of markets where tokens are offered, promoted, traded, or distributed.
+
+### Tunisia — preliminary review required
+The Central Bank of Tunisia's official exchange-regulation page identifies Law No. 76-18 of 21 January 1976 and implementing texts as the basis of the exchange-control framework. It describes controls on cross-border transfers and commitments, routing of cross-border funds through the BCT or authorized intermediaries, and certain foreign-asset declaration and repatriation obligations. The BCT page also describes residence criteria; counsel must determine the founder's actual status from the full facts, rather than treating nationality as equivalent to exchange-control residence.
+
+The Tunisian Parliament's official record shows proposal No. 2025/115, concerning a new Exchange Code, was filed on 20 October 2025 and referred to committee on 29 January 2026. It is listed as a proposal under committee consideration, not as enacted law on that record. Its status must be reconfirmed before any activity; do not rely on it as law in force.
+
+Questions for Tunisian counsel:
+- Determine exchange-control residence from actual habitual-residence facts and applicable legal definitions.
+- Assess whether nationality, prior residence, tax connections, bank accounts, or business operations create separate obligations.
+- Assess whether developing, deploying, holding, administering, transferring, offering, or receiving proceeds from a token creates exchange-control, foreign-asset declaration, repatriation, tax, or financial-regulatory obligations.
+- Analyze foreign companies, bank accounts, payment providers, cross-border transfers, and global distribution structures.
+- Confirm the current status and transitional effect of proposal No. 2025/115.
+
+### Morocco — separate assessment required
+Moroccan counsel must separately assess actual physical presence and activities in Morocco, including immigration status, tax residence, place of effective management, local solicitation, marketing, banking/payment flows, and token-related activity carried out while physically present in Morocco. The absence of a residence permit must not be treated as a safe harbour or a method of avoiding applicable law.
+
+### Global positioning
+The project may describe its intended audience and technical deployment as international, but it must not claim to be outside all jurisdictions. No offshore entity, nominee, false address, or artificial residency claim should be used to avoid applicable law.
+
+### Official starting references
+- Central Bank of Tunisia — exchange regulations and residence criteria: https://www.bct.gov.tn/bct/siteprod/page.jsp?id=67
+- Tunisian Assembly of People's Representatives — Proposal No. 2025/115 and legislative status: https://www.arp.tn/loi/project/4259
+- Tunisian Assembly — Proposal document No. 2025/115: https://arp.tn/document/download/116472
+
+This section is an issue-spotting brief only, not a determination of anyone's residence, immigration, tax, exchange-control, or licensing status, and not a legal opinion.
