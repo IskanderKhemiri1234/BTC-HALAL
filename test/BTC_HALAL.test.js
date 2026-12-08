@@ -58,4 +58,48 @@ describe("BTC_HALAL", function () {
     await token.transfer(alice.address, ethers.parseUnits("1", 18));
     expect(await token.totalSupply()).to.equal(EXPECTED_SUPPLY);
   });
+
+  it("fuzzes deterministic transfers while preserving supply and balance conservation", async function () {
+    const signers = await ethers.getSigners();
+    const wallets = signers.slice(0, 5);
+    const { token, deployer } = await deployToken();
+    const seedAmount = ethers.parseUnits("10000000", 18);
+
+    for (const recipient of wallets.slice(1)) {
+      await token.connect(deployer).transfer(recipient.address, seedAmount);
+    }
+
+    // Deterministic pseudo-random sequence: reproducible across CI runs.
+    let seed = 0x5eed1234;
+    const next = (max) => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed % max;
+    };
+
+    for (let i = 0; i < 100; i++) {
+      const fromIndex = next(wallets.length);
+      let toIndex = next(wallets.length - 1);
+      if (toIndex >= fromIndex) toIndex += 1;
+
+      const from = wallets[fromIndex];
+      const to = wallets[toIndex];
+      const balance = await token.balanceOf(from.address);
+      const amount = balance === 0n ? 0n : BigInt(next(1000000)) * balance / 1000000n;
+
+      await token.connect(from).transfer(to.address, amount);
+
+      const balances = await Promise.all(wallets.map(w => token.balanceOf(w.address)));
+      const sum = balances.reduce((acc, value) => acc + value, 0n);
+      expect(sum).to.equal(EXPECTED_SUPPLY);
+      expect(await token.totalSupply()).to.equal(EXPECTED_SUPPLY);
+    }
+  });
+
+  it("rejects transfers to the zero address and transfers exceeding balance", async function () {
+    const { token, deployer, alice } = await deployToken();
+    await expect(token.transfer(ethers.ZeroAddress, 1n))
+      .to.be.revertedWithCustomError(token, "ERC20InvalidReceiver");
+    await expect(token.connect(alice).transfer(deployer.address, 1n))
+      .to.be.revertedWithCustomError(token, "ERC20InsufficientBalance");
+  });
 });
